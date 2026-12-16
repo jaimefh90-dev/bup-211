@@ -542,8 +542,9 @@ function init3d(){
   const plateT=ctex(520,112,(g,w,h)=>{g.fillStyle='#f5f6f4';g.fillRect(0,0,w,h);g.fillStyle='#1a3c9c';g.fillRect(0,0,52,h);g.fillStyle='#fff';g.font='700 30px Arial';g.textAlign='center';g.fillText('E',26,92);g.fillStyle='#111';g.font='700 84px "Arial Narrow",Arial,sans-serif';g.textBaseline='middle';g.fillText('1612 KXB',290,60);g.strokeStyle='#111';g.lineWidth=4;g.strokeRect(2,2,w-4,h-4)});
   const plate=new THREE.Mesh(new THREE.PlaneGeometry(.52,.112),Std(0xffffff,{map:plateT,roughness:.4}));plate.rotation.y=Math.PI/2;plate.position.set(4.603,.66,0);add(plate,0,'vehiculo');
   // puente de luces azul y balizas
-  rb(3.85,3.07,0,.34,.06,2.0,.02,.01,mBlack,'cabina').rotation.y=Math.PI/2;
-  const lb=rb(3.85,3.14,0,.3,.09,1.9,.04,.02,mBlue,'cabina');lb.rotation.y=Math.PI/2;
+  // puente de luces: transversal, paralelo al parabrisas
+  rb(3.72,3.075,0,.34,.07,2.05,.03,.012,mBlack,'cabina');
+  for(let i=0;i<8;i++){const z=-0.875+i*0.25;rb(3.72,3.15,z,.3,.09,.23,.03,.012,mBlue,'cabina')}
   [-1,1].forEach(sd=>rb(4.0,3.08,sd*1.05,.08,.05,.1,.01,.005,mAmber,'cabina'));
 
   /* ---------- CARROZADO ---------- */
